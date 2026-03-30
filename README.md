@@ -94,9 +94,9 @@ During a run, a **numbered ring** around the crosshair points toward the next sp
 - Global tuning: **`src/core/constants.ts`** (HP, speeds, spawn radius, track length, score values).
 - Enemy visuals and stats: **`src/entities/EnemyFactory.ts`** (meshes, colors, speed, HP).
 - To add a **new enemy type**:
-  1. Extend `EnemyBeatmapType` in `src/gameplay/Beatmap.ts`.
-  2. Handle it in `EnemyFactory.create` (geometry, material, `maxHp`, `playerDamage`, speed).
-  3. Add score rules in `src/gameplay/ScoreSystem.ts` if needed.
+    1. Extend `EnemyBeatmapType` in `src/gameplay/Beatmap.ts`.
+    2. Handle it in `EnemyFactory.create` (geometry, material, `maxHp`, `playerDamage`, speed).
+    3. Add score rules in `src/gameplay/ScoreSystem.ts` if needed.
 
 ## MVP limitations
 

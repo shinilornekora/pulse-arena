@@ -1,21 +1,32 @@
 {
-  "name": "neon-pulse-arena",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "dev:https": "vite --host --mode https",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "@types/three": "^0.183.1",
-    "@vitejs/plugin-basic-ssl": "^2.3.0",
-    "typescript": "~5.9.3",
-    "vite": "^8.0.1"
-  },
-  "dependencies": {
-    "three": "^0.183.2"
-  }
+    "name": "neon-pulse-arena",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "dev:https": "vite --host --mode https",
+        "build": "tsc && vite build",
+        "preview": "vite preview",
+        "lint": "oxlint . && eslint .",
+        "lint:fix": "oxlint . --fix && eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "tsc && oxlint . && eslint . && prettier --check .",
+        "fix": "tsc && oxlint . --fix && prettier --write ."
+    },
+    "devDependencies": {
+        "@stylistic/eslint-plugin": "^5.10.0",
+        "@types/three": "^0.183.1",
+        "@typescript-eslint/parser": "^8.57.2",
+        "@vitejs/plugin-basic-ssl": "^2.3.0",
+        "eslint": "^10.1.0",
+        "oxlint": "^1.57.0",
+        "prettier": "^3.8.1",
+        "typescript": "~5.9.3",
+        "vite": "^8.0.1"
+    },
+    "dependencies": {
+        "three": "^0.183.2"
+    }
 }

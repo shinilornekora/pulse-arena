@@ -14,8 +14,14 @@ export const HEAVY_SCORE = 250;
 export const BASIC_PLAYER_DAMAGE = 1;
 export const HEAVY_PLAYER_DAMAGE = 2;
 
+/** Default / max design length when no level overrides (AudioManager fallback). */
 export const TRACK_DURATION_SEC = 42;
 export const BEATMAP_LOOKAHEAD_SEC = 0.12;
+
+/** Seconds before music & spawns (flat). */
+export const PREMATCH_COUNTDOWN_SEC = 3;
+/** Extra seconds before start when already in VR (settling the headset). */
+export const VR_PREMATCH_EXTRA_SEC = 3;
 
 export const MOUSE_SENSITIVITY = 0.0022;
 

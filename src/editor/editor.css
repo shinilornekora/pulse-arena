@@ -1,164 +1,287 @@
-:root {
-  --bg: #08050e;
-  --panel: #120a18;
-  --border: rgba(180, 90, 255, 0.35);
-  --text: #ebe7ff;
-  --muted: #8f849c;
-  --neon: #00fff0;
-  --accent: #c44dff;
-  --danger: #ff4466;
-}
+/* Align with main app tokens + neumorphic primitives */
+@import '../styles/tokens.css';
+@import '../styles/neo.css';
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100svh;
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    min-height: 100svh;
+    background: radial-gradient(120% 80% at 30% 15%, #2a2e3d 0%, var(--bg) 55%);
+    color: var(--text);
+    font:
+        15px/1.5 system-ui,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
 }
 
+/* —— Shell —— */
 .editor-shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.25rem 1rem 2rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-.editor-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1rem;
+.editor-header__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 
-.editor-head h1 {
-  margin: 0;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--neon);
+.editor-header__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-shadow:
+        2px 2px 0 var(--shadow-dark),
+        0 0 20px rgba(94, 232, 220, 0.15);
 }
 
-.editor-head .sub {
-  color: var(--muted);
-  font-size: 0.88rem;
+.editor-header__back {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    box-shadow: var(--neo-inset);
+    transition: filter 0.12s ease;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+.editor-header__back:hover {
+    filter: brightness(1.12);
 }
 
-button.btn {
-  font: inherit;
-  cursor: pointer;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
+.editor-header__lede {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 52rem;
 }
 
-button.btn:hover {
-  filter: brightness(1.1);
+/* —— Toolbar —— */
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: stretch;
 }
 
-button.btn--primary {
-  border-color: rgba(0, 255, 240, 0.45);
-  background: linear-gradient(135deg, rgba(196, 77, 255, 0.3), rgba(0, 255, 240, 0.08));
+.editor-toolbar__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    min-width: min(100%, 200px);
 }
 
-button.btn--danger {
-  border-color: rgba(255, 68, 102, 0.5);
-  color: #ffb3c0;
+.editor-toolbar__label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
 }
 
-.msg {
-  font-size: 0.82rem;
-  color: var(--muted);
-  min-height: 1.25rem;
-  margin-bottom: 0.5rem;
+.editor-toolbar__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
 }
 
-.msg.err {
-  color: var(--danger);
+.editor-toolbar__btn {
+    font: inherit;
+    cursor: pointer;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, #323847, #282c38);
+    color: var(--text);
+    box-shadow: var(--neo-raised);
+    font-size: 0.82rem;
 }
 
-.table-wrap {
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(10, 6, 18, 0.85);
+.editor-toolbar__btn--accent {
+    border-color: rgba(94, 232, 220, 0.28);
+    background: linear-gradient(145deg, #3a4555, #2a3444);
+    color: #eafffb;
 }
 
-table.beat-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
+.editor-toolbar__btn--danger {
+    border-color: rgba(255, 92, 122, 0.4);
+    color: #ffc8d4;
 }
 
-.beat-table th,
-.beat-table td {
-  padding: 0.35rem 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  text-align: left;
+.editor-file-input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
 }
 
-.beat-table th {
-  color: var(--muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.7rem;
-  position: sticky;
-  top: 0;
-  background: #0f0816;
+/* —— Status —— */
+.editor-msg {
+    font-size: 0.84rem;
+    color: var(--muted);
+    min-height: 1.35rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    box-shadow: var(--neo-inset);
+    background: rgba(18, 20, 28, 0.35);
 }
 
-.beat-table tr:hover td {
-  background: rgba(196, 77, 255, 0.06);
+.editor-msg--err {
+    color: var(--danger);
 }
 
-.beat-table tr.selected td {
-  background: rgba(0, 255, 240, 0.08);
+/* —— Import panel —— */
+.editor-import {
+    padding: 1rem 1.15rem;
 }
 
-.beat-table input,
-.beat-table select {
-  width: 100%;
-  min-width: 0;
-  padding: 0.25rem 0.35rem;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0a0610;
-  color: var(--text);
-  font: inherit;
+.editor-import--hidden {
+    display: none;
 }
 
-.beat-table input[type='number'] {
-  max-width: 6rem;
+.editor-import__title {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    color: var(--neon);
 }
 
-.note {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  max-width: 720px;
+.editor-import__hint {
+    margin: 0 0 0.65rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
 }
 
-a.back {
-  color: var(--accent);
-  text-decoration: none;
+.editor-import__textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 160px;
+    padding: 0.65rem 0.75rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text);
+    border: none;
+    margin-bottom: 0.65rem;
 }
 
-a.back:hover {
-  text-decoration: underline;
+.editor-import__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* —— Table —— */
+.editor-table-wrap {
+    overflow: auto;
+    max-height: min(62vh, 640px);
+    padding: 0.35rem;
+    border-radius: 16px;
+}
+
+.editor-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8rem;
+}
+
+.editor-table__th {
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(22, 25, 34, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.editor-table__row {
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.editor-table__row:hover td {
+    background: rgba(179, 136, 255, 0.06);
+}
+
+.editor-table__row--selected td {
+    background: rgba(94, 232, 220, 0.1);
+    box-shadow: inset 3px 0 0 var(--neon);
+}
+
+.editor-table__row--heavy .editor-table__idx {
+    color: #ff9ec7;
+}
+
+.editor-table__idx {
+    width: 2.25rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--neon);
+    padding: 0.4rem 0.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.editor-table__cell {
+    padding: 0.35rem 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.editor-input {
+    width: 100%;
+    max-width: 7rem;
+    padding: 0.35rem 0.45rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(12, 14, 20, 0.9);
+    color: var(--text);
+    font: inherit;
+}
+
+.editor-input:focus {
+    outline: none;
+    border-color: rgba(94, 232, 220, 0.45);
+    box-shadow: 0 0 0 2px rgba(94, 232, 220, 0.12);
+}
+
+.editor-input--select {
+    max-width: 5.5rem;
+    cursor: pointer;
+}
+
+/* —— Footer —— */
+.editor-foot {
+    margin-top: 0.25rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.editor-foot strong {
+    color: var(--text);
 }

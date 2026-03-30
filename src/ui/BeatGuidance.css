@@ -1,0 +1,64 @@
+/**
+ * Desktop beat compass — paired with `BeatGuidance.ts`.
+ */
+
+.beat-guidance {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.beat-guidance.hidden {
+    display: none;
+}
+
+.beat-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    min-height: 34px;
+    border-radius: 10px;
+    border: 2px solid var(--neon);
+    background: linear-gradient(145deg, rgba(46, 52, 68, 0.92), rgba(28, 31, 42, 0.88));
+    box-shadow:
+        var(--neo-raised),
+        0 0 14px rgba(94, 232, 220, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--neon);
+    padding: 2px 4px 4px;
+}
+
+.beat-marker--heavy {
+    border-color: #ff7eb3;
+    color: #ff9ec7;
+    box-shadow:
+        var(--neo-raised),
+        0 0 14px rgba(255, 126, 179, 0.35);
+}
+
+.beat-marker__n {
+    line-height: 1;
+}
+
+.beat-marker__v {
+    font-size: 8px;
+    line-height: 1;
+    margin-top: 1px;
+    opacity: 0.9;
+}
+
+.beat-marker__t {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin-top: 2px;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(94, 232, 220, 0.6);
+}

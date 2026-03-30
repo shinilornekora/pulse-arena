@@ -1,0 +1,21 @@
+/* Design tokens — colors, shadows, typography. */
+:root {
+    --bg: #1a1d28;
+    --bg-mid: #222632;
+    --surface: #262a36;
+    --surface-light: #2e3342;
+    --shadow-dark: rgba(8, 10, 18, 0.65);
+    --shadow-mid: rgba(5, 6, 12, 0.4);
+    --highlight: rgba(255, 255, 255, 0.07);
+    --highlight-strong: rgba(255, 255, 255, 0.11);
+    --text: #e8e6f2;
+    --muted: #8f93a8;
+    --neon: #5ee8dc;
+    --neon-dim: #2dbfb0;
+    --danger: #ff5c7a;
+    --accent: #b388ff;
+    --neo-raised: 8px 8px 18px var(--shadow-dark), -6px -6px 16px var(--highlight-strong), inset 1px 1px 0 rgba(255, 255, 255, 0.04);
+    --neo-pressed: inset 5px 5px 12px var(--shadow-dark), inset -3px -3px 10px var(--highlight);
+    --neo-inset: inset 4px 4px 10px var(--shadow-dark), inset -2px -2px 8px var(--highlight);
+    font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
